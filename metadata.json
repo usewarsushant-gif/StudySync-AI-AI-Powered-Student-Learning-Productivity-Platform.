@@ -1,0 +1,6 @@
+{
+  "name": "StudySync AI",
+  "description": "Academic study dashboard, spaced-repetition planner, and AI reading copilot for university coursework.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

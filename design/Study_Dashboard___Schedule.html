@@ -1,0 +1,763 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Dashboard &amp; Schedule — StudySync AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="19e55b232502c17f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#2E6E49',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B13',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#932C17',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B4432C',
+        'light-on-primary-container': '#FFE2DC',
+        'light-secondary': '#276866',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEEEB',
+        'light-on-secondary-container': '#2E6E6C',
+        'light-tertiary': '#005869',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#007288',
+        'light-on-tertiary-container': '#C1EFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F6',
+        'light-on-background': '#1B1C1A',
+        'light-surface': '#FBF9F6',
+        'light-surface-dim': '#DBDAD7',
+        'light-surface-bright': '#FBF9F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F0',
+        'light-surface-container': '#EFEEEB',
+        'light-surface-container-high': '#EAE8E5',
+        'light-surface-container-highest': '#E4E2DF',
+        'light-on-surface': '#1B1C1A',
+        'light-surface-variant': '#FCDBD5',
+        'light-on-surface-variant': '#58423D',
+        'light-outline': '#8B716C',
+        'light-outline-variant': '#DFC0B9',
+        'light-inverse-surface': '#30312F',
+        'light-inverse-on-surface': '#F2F0ED',
+        'light-inverse-primary': '#FFB4A4',
+        'dark-primary': '#FFB4A4',
+        'dark-on-primary': '#640D00',
+        'dark-primary-container': '#B4432C',
+        'dark-on-primary-container': '#FFE2DC',
+        'dark-secondary': '#93D2CF',
+        'dark-on-secondary': '#003736',
+        'dark-secondary-container': '#00504E',
+        'dark-on-secondary-container': '#82C0BD',
+        'dark-tertiary': '#80D2EB',
+        'dark-on-tertiary': '#003641',
+        'dark-tertiary-container': '#007288',
+        'dark-on-tertiary-container': '#C1EFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131412',
+        'dark-on-background': '#E4E2DF',
+        'dark-surface': '#131412',
+        'dark-surface-dim': '#131412',
+        'dark-surface-bright': '#393938',
+        'dark-surface-container-lowest': '#0E0E0D',
+        'dark-surface-container-low': '#1B1C1A',
+        'dark-surface-container': '#1F201E',
+        'dark-surface-container-high': '#2A2A28',
+        'dark-surface-container-highest': '#343533',
+        'dark-on-surface': '#E4E2DF',
+        'dark-surface-variant': '#58423D',
+        'dark-on-surface-variant': '#DFC0B9',
+        'dark-outline': '#A68A85',
+        'dark-outline-variant': '#58423D',
+        'dark-inverse-surface': '#E4E2DF',
+        'dark-inverse-on-surface': '#30312F',
+        'dark-inverse-primary': '#A73923',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'card': '14px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Recursive"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&amp;family=Recursive:wght@400..700&amp;family=Source+Code+Pro:wght@400..600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row bg-light-surface text-light-on-surface">
+
+    <!-- Persistent Left Navigation Rail -->
+    <aside class="w-full lg:w-64 shrink-0 bg-light-surface-container-low p-gutter-lg flex flex-col justify-between lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand Mark -->
+        <div class="flex items-center justify-between">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary rounded-DEFAULT">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+            </span>
+            <div class="flex items-baseline gap-gutter-xs">
+              <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">StudySync</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">AI</span>
+            </div>
+          </a>
+          <button type="button" id="mobile-nav-toggle" aria-label="Toggle navigation" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container text-light-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav id="primary-nav" aria-label="Primary" class="hidden lg:flex flex-col gap-gutter-xs">
+          <a href="#dashboard" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest text-light-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">today</span>
+            <span data-design-text-token="label-lg">Study dashboard</span>
+          </a>
+          <a href="#ai-notes" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">AI notes &amp; readings</span>
+          </a>
+          <a href="#flashcards" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">style</span>
+            <span data-design-text-token="label-lg">Flashcards &amp; prep</span>
+          </a>
+          <a href="#focus-tasks" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timer</span>
+            <span data-design-text-token="label-lg">Focus &amp; tasks</span>
+          </a>
+          <a href="#courses" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT text-light-on-surface-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">Courses</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Student Profile -->
+      <div class="hidden lg:flex items-center gap-gutter-sm pt-gutter-lg border-t border-light-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDRtEwWrG2wjZh3J9vbM4dZ_7y1SpkPvlhemC8AvyXEZIyUVcukqNC3VKGHIwjmBOz8Lvl4PVQ3gT237Dzr8pApuUJXzY2iBJPy1EBIFecf7k2_Zp4lrPEdr4JYh6Rj69ClL7LC6W1XhxBbdPAzf7FzqQqDS8Y33J20IaZopJ42A4_bpyJ6m4PyxealLhPqpUMbkwuDGFlyBfy8UC3QTcCVYNL6Cxr4IUHQdIHsCFl1NQ4Lrv8v" alt="Elena Vance" class="w-10 h-10 rounded-full object-cover shrink-0 bg-light-surface-container" data-stitch-original-src="82fb0c8dfeb7024a===../../images/avatar_elena.jpg">
+        <div class="min-w-0 flex flex-col">
+          <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">Elena Vance</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">M.A. Philosophy &amp; CogSci</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 p-gutter-lg lg:p-page-margin max-w-[1440px]">
+      <!-- Editorial Header -->
+      <header class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-section">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">Friday, Dec 12 · Fall Finals Week</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Good morning, Elena</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">3 study blocks scheduled today · Cognitive Science midterm in 4 days</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <div class="px-gutter-md py-gutter-sm rounded-card bg-light-surface-container-low flex items-center gap-gutter-sm shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">local_fire_department</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">12-day study streak</span>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="sync-notes-btn" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded-DEFAULT bg-light-secondary text-light-on-secondary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Sync lecture notes</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Asymmetric Split: 8 cols Agenda & Readiness + 4 cols Focus & Copilot -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Primary Column (8 cols) -->
+        <div class="xl:col-span-8 flex flex-col gap-section">
+
+          <!-- Today's Study Schedule & Tasks -->
+          <section aria-labelledby="schedule-heading" class="flex flex-col gap-gutter-lg">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex items-baseline gap-gutter-sm">
+                <h2 id="schedule-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Today&#39;s study blocks</h2>
+                <span id="tasks-progress-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">1 of 4 completed</span>
+              </div>
+
+              <!-- Filter Chips -->
+              <div class="flex flex-wrap items-center gap-gutter-xs" role="group" aria-label="Filter study blocks">
+                <!-- COMPONENT: chip-action -->
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="all" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">All blocks</span>
+                </button>
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="reading" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+                  <span data-design-text-token="label-md">Readings</span>
+                </button>
+                <button data-component-id="chip-action" data-component-type="chip" data-component-variant="action" data-filter="exam" type="button" class="filter-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs min-h-[32px] rounded-full bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+                  <span data-design-text-token="label-md">Exam prep</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Study Block List -->
+            <div id="study-blocks-list" class="flex flex-col gap-gutter-sm">
+              <!-- Completed Block -->
+              <div data-category="reading" class="study-block bg-light-surface-container-low rounded-card p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <button type="button" aria-label="Mark Phenomenology seminar summary incomplete" aria-pressed="true" class="task-toggle mt-0.5 w-6 h-6 rounded-sm bg-success text-on-success inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">8:15 AM – 9:00 AM</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">PHIL 304</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="task-title font-title text-title-md text-light-on-surface line-through">Phenomenology seminar summary</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Extracted 3 thesis claims from Merleau-Ponty Ch. 2</p>
+                  </div>
+                </div>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-success shrink-0">Completed</span>
+              </div>
+
+              <!-- Active / Next Block -->
+              <div data-category="reading" class="study-block bg-light-surface-container-lowest rounded-card p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <button type="button" aria-label="Mark Kant&#39;s Groundwork Ch. 4–5 annotation complete" aria-pressed="false" class="task-toggle mt-0.5 w-6 h-6 rounded-sm border border-light-outline bg-light-surface-container-lowest text-transparent inline-flex items-center justify-center shrink-0 hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">9:30 AM – 11:00 AM · Up next</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">PHIL 304</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="task-title font-title text-title-md text-light-on-surface">Annotate Kant&#39;s Groundwork Ch. 4–5</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Prepare two seminar discussion questions before 2:00 PM</p>
+                  </div>
+                </div>
+                <button type="button" data-focus-task="PHIL 304 · Kant Ch. 4–5" class="focus-select-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high shrink-0 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-md">Focus on this</span>
+                </button>
+              </div>
+
+              <!-- Exam Prep Block -->
+              <div data-category="exam" class="study-block bg-light-surface-container-low rounded-card p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <button type="button" aria-label="Mark Cognitive Bias spaced repetition deck complete" aria-pressed="false" class="task-toggle mt-0.5 w-6 h-6 rounded-sm border border-light-outline bg-light-surface-container-lowest text-transparent inline-flex items-center justify-center shrink-0 hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">11:30 AM – 12:15 PM</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">PSYC 210</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="task-title font-title text-title-md text-light-on-surface">Cognitive Bias spaced repetition deck</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">18 cards due · Dual-process theory &amp; heuristics</p>
+                  </div>
+                </div>
+                <button type="button" data-focus-task="PSYC 210 · Cognitive Bias Deck" class="focus-select-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high shrink-0 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-md">Focus on this</span>
+                </button>
+              </div>
+
+              <!-- Essay / Reading Block -->
+              <div data-category="exam" class="study-block bg-light-surface-container-low rounded-card p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+                <div class="flex items-start gap-gutter-md">
+                  <button type="button" aria-label="Mark Weimar Republic primary source synthesis complete" aria-pressed="false" class="task-toggle mt-0.5 w-6 h-6 rounded-sm border border-light-outline bg-light-surface-container-lowest text-transparent inline-flex items-center justify-center shrink-0 hover:border-light-primary transition-colors duration-state-change ease-state-change">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+                  </button>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-sm">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">3:45 PM – 5:00 PM</span>
+                      <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">HIST 412</span>
+                    </div>
+                    <h3 data-design-text-token="title-md" class="task-title font-title text-title-md text-light-on-surface">Weimar Republic primary source synthesis</h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Draft historiography paragraph for final paper</p>
+                  </div>
+                </div>
+                <button type="button" data-focus-task="HIST 412 · Primary Source Synthesis" class="focus-select-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high shrink-0 transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-md">Focus on this</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quick Add Study Block Form -->
+            <form id="add-block-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm pt-gutter-xs">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Add a study block</span>
+                <input id="new-block-input" type="text" placeholder="e.g., Review ENGL 320 essay rubric" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+              </label>
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-10 rounded-DEFAULT bg-light-surface-container text-light-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span data-design-text-token="label-lg">Add study block</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Course Readiness & Upcoming Exams -->
+          <section aria-labelledby="readiness-heading" class="flex flex-col gap-gutter-lg">
+            <div class="flex items-baseline justify-between gap-gutter-md">
+              <h2 id="readiness-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Exam &amp; paper readiness</h2>
+              <a href="#courses" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">View all 4 courses</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- COMPONENT: card-action -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">PSYC 210 · Tue Dec 16</span>
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Cognitive Science Midterm</h3>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">84%</span>
+                  </header>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100" aria-label="Cognitive Science Midterm readiness 84%">
+                    <div class="h-full bg-light-secondary rounded-full" style="width: 84%;"></div>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    18 flashcards due for spaced repetition review. Strongest on memory encoding; review heuristics.
+                  </p>
+                </div>
+                <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+                  <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Review 18 cards</span>
+                  </button>
+                </footer>
+              </article>
+
+              <!-- COMPONENT: card-action -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-low rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary">HIST 412 · Thu Dec 18</span>
+                      <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Modern Europe Historiography</h3>
+                    </div>
+                    <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">68%</span>
+                  </header>
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="Modern Europe Historiography readiness 68%">
+                    <div class="h-full bg-light-primary rounded-full" style="width: 68%;"></div>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Thesis outline approved. 3 primary sources synthesized; 2 archival citations left to verify.
+                  </p>
+                </div>
+                <footer class="flex items-center gap-gutter-sm pt-gutter-xs">
+                  <button type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high transition-colors duration-state-change ease-state-change">
+                    <span data-design-text-token="label-md">Open paper outline</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right Persistent Dock (4 cols): Focus Timer + AI Study Copilot -->
+        <aside class="xl:col-span-4 flex flex-col gap-gutter-lg">
+
+          <!-- Focus Timer Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-card p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">timer</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Focus timer</h2>
+              </div>
+              <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-1 rounded-full">
+                <button type="button" data-minutes="25" class="timer-mode-btn px-gutter-sm py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">25m Focus</span>
+                </button>
+                <button type="button" data-minutes="5" class="timer-mode-btn px-gutter-sm py-1 rounded-full text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface transition-colors duration-state-change ease-state-change">
+                  <span data-design-text-token="label-md">5m Break</span>
+                </button>
+              </div>
+            </header>
+
+            <div class="flex flex-col items-center justify-center py-gutter-md gap-gutter-xs bg-light-surface-container-low rounded-md">
+              <span id="timer-display" data-design-text-token="display-lg" class="font-mono text-display-lg text-light-on-surface tabular-nums">25:00</span>
+              <span id="timer-active-task" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">PHIL 304 · Kant Ch. 4–5</span>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <!-- COMPONENT: button-primary -->
+              <button id="timer-toggle-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[40px] rounded-DEFAULT bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+                <span data-design-text-token="label-lg">Start 25m focus</span>
+              </button>
+              <!-- COMPONENT: button-icon -->
+              <button id="timer-reset-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Reset focus timer" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-surface-container-low text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">refresh</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- AI Study Copilot Card -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-card p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">auto_awesome</span>
+                <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">StudySync Copilot</h2>
+              </div>
+              <!-- COMPONENT: chip-input -->
+              <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="shrink-0 inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">
+                <span data-design-text-token="label-md">4 courses synced</span>
+              </span>
+            </header>
+
+            <!-- Copilot Conversation Thread -->
+            <div id="copilot-thread" class="flex flex-col gap-gutter-sm max-h-72 overflow-y-auto pr-1">
+              <div class="bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Copilot · Grounded in PHIL 304</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+                  For your 2:00 PM seminar, focus on how Kant bridges empirical inclination and moral autonomy in Section II. Want a 3-point reading brief or practice questions?
+                </p>
+              </div>
+            </div>
+
+            <!-- Quick AI Prompt Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <!-- COMPONENT: chip-with-icon -->
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-prompt="Summarize Kant Groundwork Ch. 4" type="button" class="copilot-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[32px] rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-md">Summarize Ch. 4</span>
+              </button>
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-prompt="Quiz me on Cognitive Bias heuristics" type="button" class="copilot-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[32px] rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">quiz</span>
+                <span data-design-text-token="label-md">Quiz me (3 Qs)</span>
+              </button>
+              <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-prompt="Draft two seminar discussion questions" type="button" class="copilot-chip inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs min-h-[32px] rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-high">
+                <span class="material-symbols-outlined text-[15px] text-light-secondary" aria-hidden="true">edit_note</span>
+                <span data-design-text-token="label-md">Seminar questions</span>
+              </button>
+            </div>
+
+            <!-- Copilot Ask Input -->
+            <form id="copilot-form" class="flex items-end gap-gutter-xs">
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="sr-only">Ask StudySync Copilot</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="absolute left-gutter-md text-light-secondary pointer-events-none">
+                    <span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                  </span>
+                  <input id="copilot-input" type="text" placeholder="Ask about readings or exams..." class="w-full pl-10 pr-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-secondary focus:ring-1 focus:ring-light-secondary focus:outline-none">
+                </div>
+              </label>
+              <button type="submit" aria-label="Send question to Copilot" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-light-secondary text-light-on-secondary hover:opacity-90 transition-colors duration-state-change ease-state-change shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+              </button>
+            </form>
+          </article>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      // Mobile nav toggle
+      var navToggle = document.getElementById('mobile-nav-toggle');
+      var primaryNav = document.getElementById('primary-nav');
+      if (navToggle && primaryNav) {
+        navToggle.addEventListener('click', function () {
+          var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+          navToggle.setAttribute('aria-expanded', String(!expanded));
+          primaryNav.classList.toggle('hidden');
+          primaryNav.classList.toggle('flex');
+        });
+      }
+
+      // Focus Timer state
+      var totalSeconds = 25 * 60;
+      var remainingSeconds = totalSeconds;
+      var timerInterval = null;
+      var isRunning = false;
+      var timerDisplay = document.getElementById('timer-display');
+      var timerToggleBtn = document.getElementById('timer-toggle-btn');
+      var timerResetBtn = document.getElementById('timer-reset-btn');
+      var timerActiveTask = document.getElementById('timer-active-task');
+
+      function formatTime(secs) {
+        var m = Math.floor(secs / 60);
+        var s = secs % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      }
+
+      function renderTimer() {
+        timerDisplay.textContent = formatTime(remainingSeconds);
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        isRunning = false;
+        var labelSpan = timerToggleBtn.querySelector('span');
+        if (labelSpan) {
+          labelSpan.textContent = totalSeconds === 300 ? 'Start 5m break' : 'Start 25m focus';
+        }
+      }
+
+      timerToggleBtn.addEventListener('click', function () {
+        var labelSpan = timerToggleBtn.querySelector('span');
+        if (isRunning) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          isRunning = false;
+          if (labelSpan) labelSpan.textContent = 'Resume focus';
+        } else {
+          isRunning = true;
+          if (labelSpan) labelSpan.textContent = 'Pause timer';
+          timerInterval = setInterval(function () {
+            if (remainingSeconds > 0) {
+              remainingSeconds -= 1;
+              renderTimer();
+            } else {
+              stopTimer();
+            }
+          }, 1000);
+        }
+      });
+
+      timerResetBtn.addEventListener('click', function () {
+        stopTimer();
+        remainingSeconds = totalSeconds;
+        renderTimer();
+      });
+
+      var modeButtons = document.querySelectorAll('.timer-mode-btn');
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          stopTimer();
+          var mins = parseInt(btn.getAttribute('data-minutes'), 10) || 25;
+          totalSeconds = mins * 60;
+          remainingSeconds = totalSeconds;
+          renderTimer();
+          modeButtons.forEach(function (b) {
+            b.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+          btn.classList.remove('text-light-on-surface-variant');
+        });
+      });
+
+      // Focus on specific study block
+      document.getElementById('study-blocks-list').addEventListener('click', function (e) {
+        var focusBtn = e.target.closest('.focus-select-btn');
+        if (focusBtn) {
+          var taskName = focusBtn.getAttribute('data-focus-task');
+          if (taskName && timerActiveTask) {
+            timerActiveTask.textContent = taskName;
+          }
+          return;
+        }
+
+        var toggleBtn = e.target.closest('.task-toggle');
+        if (toggleBtn) {
+          var block = toggleBtn.closest('.study-block');
+          var titleEl = block.querySelector('.task-title');
+          var pressed = toggleBtn.getAttribute('aria-pressed') === 'true';
+          var nextPressed = !pressed;
+          toggleBtn.setAttribute('aria-pressed', String(nextPressed));
+
+          if (nextPressed) {
+            toggleBtn.className = 'task-toggle mt-0.5 w-6 h-6 rounded-sm bg-success text-on-success inline-flex items-center justify-center shrink-0 transition-colors duration-state-change ease-state-change';
+            if (titleEl) titleEl.classList.add('line-through');
+            block.classList.add('opacity-75');
+          } else {
+            toggleBtn.className = 'task-toggle mt-0.5 w-6 h-6 rounded-sm border border-light-outline bg-light-surface-container-lowest text-transparent inline-flex items-center justify-center shrink-0 hover:border-light-primary transition-colors duration-state-change ease-state-change';
+            if (titleEl) titleEl.classList.remove('line-through');
+            block.classList.remove('opacity-75');
+          }
+          updateProgressCount();
+        }
+      });
+
+      function updateProgressCount() {
+        var blocks = document.querySelectorAll('.study-block');
+        var done = document.querySelectorAll('.task-toggle[aria-pressed="true"]').length;
+        var label = document.getElementById('tasks-progress-label');
+        if (label) {
+          label.textContent = done + ' of ' + blocks.length + ' completed';
+        }
+      }
+
+      // Filter chips
+      var filterChips = document.querySelectorAll('.filter-chip');
+      filterChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          filterChips.forEach(function (c) {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container', 'text-light-on-surface');
+          });
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+          chip.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+
+          document.querySelectorAll('.study-block').forEach(function (block) {
+            var cat = block.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              block.classList.remove('hidden');
+            } else {
+              block.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Add new study block
+      var addBlockForm = document.getElementById('add-block-form');
+      var newBlockInput = document.getElementById('new-block-input');
+      addBlockForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = newBlockInput.value.trim();
+        if (!text) return;
+
+        var block = document.createElement('div');
+        block.setAttribute('data-category', 'reading');
+        block.className = 'study-block bg-light-surface-container-low rounded-card p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change';
+        block.innerHTML =
+          '<div class="flex items-start gap-gutter-md">' +
+          '<button type="button" aria-label="Mark task complete" aria-pressed="false" class="task-toggle mt-0.5 w-6 h-6 rounded-sm border border-light-outline bg-light-surface-container-lowest text-transparent inline-flex items-center justify-center shrink-0 hover:border-light-primary transition-colors duration-state-change ease-state-change"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span></button>' +
+          '<div class="flex flex-col gap-gutter-xs">' +
+          '<div class="flex flex-wrap items-center gap-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">5:15 PM – 6:00 PM</span><span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Custom block</span></div>' +
+          '<h3 data-design-text-token="title-md" class="task-title font-title text-title-md text-light-on-surface"></h3>' +
+          '</div></div>' +
+          '<button type="button" class="focus-select-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface font-label text-label-md hover:bg-light-surface-container-high shrink-0"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span><span data-design-text-token="label-md">Focus on this</span></button>';
+        block.querySelector('.task-title').textContent = text;
+        block.querySelector('.focus-select-btn').setAttribute('data-focus-task', text);
+
+        document.getElementById('study-blocks-list').appendChild(block);
+        newBlockInput.value = '';
+        updateProgressCount();
+      });
+
+      // Copilot interactive responses
+      var copilotResponses = {
+        'Summarize Kant Groundwork Ch. 4': 'In Section II, Kant distinguishes hypothetical imperatives (means to an end) from the categorical imperative (universalizable duty). Key seminar takeaway: autonomy is self-legislation, not mere freedom from impulse.',
+        'Quiz me on Cognitive Bias heuristics': 'Q1: How does availability heuristic distort probability judgments during recall? Reply with your answer or ask for the 3-card rapid drill.',
+        'Draft two seminar discussion questions': '1) Does Kant’s universalizability test account for conflicting moral duties in concrete historical contexts? 2) How does Merleau-Ponty’s embodied perception challenge rationalist ethics?'
+      };
+
+      var copilotThread = document.getElementById('copilot-thread');
+      function appendCopilotExchange(promptText) {
+        var userBubble = document.createElement('div');
+        userBubble.className = 'bg-light-surface-container rounded-md p-gutter-md flex flex-col gap-gutter-xs self-end';
+        userBubble.innerHTML = '<span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">You</span><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface"></p>';
+        userBubble.querySelector('p').textContent = promptText;
+        copilotThread.appendChild(userBubble);
+
+        var reply = copilotResponses[promptText] || 'I have pulled the relevant passages from your synced semester notes. Would you like a concise 3-bullet outline or a quick self-check quiz on this topic?';
+        var aiBubble = document.createElement('div');
+        aiBubble.className = 'bg-light-surface-container-low rounded-md p-gutter-md flex flex-col gap-gutter-xs';
+        aiBubble.innerHTML = '<span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Copilot · StudySync AI</span><p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty"></p>';
+        aiBubble.querySelector('p').textContent = reply;
+        copilotThread.appendChild(aiBubble);
+        copilotThread.scrollTop = copilotThread.scrollHeight;
+      }
+
+      document.querySelectorAll('.copilot-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          appendCopilotExchange(chip.getAttribute('data-prompt'));
+        });
+      });
+
+      document.getElementById('copilot-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = document.getElementById('copilot-input');
+        var val = input.value.trim();
+        if (!val) return;
+        appendCopilotExchange(val);
+        input.value = '';
+      });
+
+      document.getElementById('sync-notes-btn').addEventListener('click', function () {
+        appendCopilotExchange('Sync latest PHIL 304 & PSYC 210 lecture highlights');
+      });
+    })();
+  </script>
+
+
+</body></html>
